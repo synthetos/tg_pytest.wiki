@@ -16,8 +16,10 @@ Test Files (JSON files)
 - Blank lines in the file are also OK, but are not test separators
 
 Running a Test
-- A test runs all the send lines, collects all the response lines (r's, sr's and er's), then analyzes according to the test JSON   
+- A test run (invocation of tg_pytest.py) executes all uncommented files in the master file
+- Test files are run in sequence, and the test objects in each file are run in sequence (a single "test")
 - Each test must be a parsable JSON object. If in doubt, lint it. It's useful to edit these files in an editor with a built-in JSON linter like Atom (use json-linter package)
+- A test sends all the "send" strings, collects all the response lines (r's, sr's and er's), then analyzes according to the JSON for that
 
 ### General
 - All JSON must be valid. Use jsonlint.com to test or edit in Atom or similar editor using a JSON linter
