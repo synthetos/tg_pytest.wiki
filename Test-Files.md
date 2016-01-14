@@ -39,11 +39,21 @@ The "r" object contains the elements to check in all 'r' responses:
 - If "r" is present, test all keys for exact match, e.g. xvm:12000
 - Use "status" to match the status in the footer
 - Use "count" to match the count in the footer
+<pre>
+    "r":{"status":0}
+</pre>
 
 ### "sr" object
 The "sr" object contains the elements to check in the last status report:
-- If "sr" is present, test all keys or exact match, e.g. stat:3
+- If "sr" is present, test all keys for exact match, example
+<pre>
+    "sr":{"stat":3}
+</pre>
 
 ### 'er' object
-The "er" enables display of exception reports and contains the elements to check in any exception reports
-- If 'er' is present in the test spec any ERs thrown will be displayed
+The "er" object contains the elements to check in any exception reports
+- If "er" is present, test all keys for exact match
+- Exception reports will always be displayed unless they are explicitly disabled using display:false
+<pre>
+    er:{"display":false}
+</pre>
