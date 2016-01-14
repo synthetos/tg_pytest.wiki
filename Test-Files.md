@@ -17,31 +17,33 @@ Test Files (JSON files)
 
 Running a Test
 - A test run (invocation of tg_pytest.py) executes all uncommented files in the master file
-- Test files are run in sequence, and the test objects in each file are run in sequence (a single "test")
-- Each test must be a parsable JSON object. If in doubt, lint it. It's useful to edit these files in an editor with a built-in JSON linter like Atom (use json-linter package)
+- Test files run in order, and tests in each file run in order (a single "test")
 - A test sends all the "send" strings, collects all the response lines (r's, sr's and er's), then analyzes according to the JSON for that
 
-### General
-- All JSON must be valid. Use jsonlint.com to test or edit in Atom or similar editor using a JSON linter
+## JSON Files
+- _Each test must be a valid, parsable JSON object. If in doubt, lint it. It's useful to edit these files in an editor with a built-in JSON linter like Atom (use json-linter package)_
 
+### "t" object
+The "t" object controls the execution of the test. If it is omitted the test will not be run. All other data in the JSON object will be ignored. Recognized tags are:
+- "label" is displayed when the test is run. If omitted there will be no label
+- "send" is an array of one or more strings to send for the test. If omitted the test label might display, but the test is skipped
+- "fail" (future) can be "hard" or "soft". Hard will abort the test run. If omitted "soft" is assumed
+- "verbosity" affects the analyzers. It can be one of:
+  - 0=silent
+  - 1=terse - failures only
+  - 2=normal - success and failures
+  - 3=verbose - even more
 
-### Test Spec ('t' object)
-"t" is the test data object that controls the execution of the test. If 't' is omitted the test will not be run. All other data in the JSON object will be ignored. Recognized tags are:
-- "label" will be displayed when the test is run. If omitted there will be no label
-- "send" is na array of one or more strings to send for the test. If omitted 
-- "fail" can be "hard" or "soft". Hard will abort the test run (future)
+### "r" object
+The "r" object contains the elements to check in all 'r' responses:
+- If "r" is present, test all keys for exact match, e.g. xvm:12000
+- Use "status" to match the status in the footer
+- Use "count" to match the count in the footer
 
-### Response Analysis Spec ('r' object) 
-  - "r" contains the elements to check in all 'r' responses:
-    - If 'r' is present, test all keys for exact match, e.g. xvm:12000
-    - Use "status" to match the status in the footer
-    - Use "count" to match the count in the footer
+### "sr" object
+The "sr" object contains the elements to check in the last status report:
+- If "sr" is present, test all keys or exact match, e.g. stat:3
 
-### Status Report Analysis Spec ('sr' object) 
-  - "sr" contains the elements to check in the last status report:
-    - If 'sr' is present, test all keys or exact match, e.g. stat:3
-
-### Exception Report Analysis Spec ('er' object) 
-  - "er" contains the elements to check in any exception reports
-    - If 'er' is present in the test spec any ERs thrown will be displayed
-    - No elements are actually matched.
+### 'er' object
+The "er" enables display of exception reports and contains the elements to check in any exception reports
+- If 'er' is present in the test spec any ERs thrown will be displayed
