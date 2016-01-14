@@ -27,7 +27,8 @@ Running a Test
 The "t" object controls the execution of the test. If it is omitted the test will not be run. All other data in the JSON object will be ignored. Recognized tags are:
 - "label" is displayed when the test is run. If omitted there will be no label
 - "send" is an array of one or more strings to send for the test. If omitted the test label might display, but the test is skipped
-- "fail" (future) can be "hard" or "soft". Hard will abort the test run. If omitted "soft" is assumed
+- "delay" is an optional delay in seconds between send lines. Values < 1 are OK
+- "fail" (future) can be "hard" or "soft" (default if omitted). Hard will abort the test run
 - "verbosity" affects the analyzers. It can be one of:
   - 0=silent
   - 1=terse - failures only
