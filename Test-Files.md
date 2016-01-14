@@ -1,0 +1,45 @@
+## Creating and Using tg_pytest Test Files
+
+### General
+Master File (cfg file)
+- The master file contains all test files to execute in a test run (typically test-master.cfg) 
+- One file per line
+- Lines starting with '#' are not executed
+- Lines can be commented using '#' after the file name
+
+Test Files (JSON files)
+- A JSON test file contains one or more tests (see test-001.json)
+- Each test is defined by an independent JSON Test object, as described below
+- Multiple tests in a file must be separated by at least one '#' comment line
+- Comments are Python style. Currently only # is supported, not """
+- Open curlies are not allowed in comments '{'
+- Blank lines in the file are also OK, but are not test separators
+
+Running a Test
+- A test runs all the send lines, collects all the response lines (r's, sr's and er's), then analyzes according to the test JSON   
+- Each test must be a parsable JSON object. If in doubt, lint it. It's useful to edit these files in an editor with a built-in JSON linter like Atom (use json-linter package)
+
+### General
+- All JSON must be valid. Use jsonlint.com to test or edit in Atom or similar editor using a JSON linter
+
+
+### Test Spec ('t' object)
+"t" is the test data object that controls the execution of the test. If 't' is omitted the test will not be run. All other data in the JSON object will be ignored. Recognized tags are:
+- "label" will be displayed when the test is run. If omitted there will be no label
+- "send" is na array of one or more strings to send for the test. If omitted 
+- "fail" can be "hard" or "soft". Hard will abort the test run (future)
+
+### Response Analysis Spec ('r' object) 
+  - "r" contains the elements to check in all 'r' responses:
+    - If 'r' is present, test all keys for exact match, e.g. xvm:12000
+    - Use "status" to match the status in the footer
+    - Use "count" to match the count in the footer
+
+### Status Report Analysis Spec ('sr' object) 
+  - "sr" contains the elements to check in the last status report:
+    - If 'sr' is present, test all keys or exact match, e.g. stat:3
+
+### Exception Report Analysis Spec ('er' object) 
+  - "er" contains the elements to check in any exception reports
+    - If 'er' is present in the test spec any ERs thrown will be displayed
+    - No elements are actually matched.
