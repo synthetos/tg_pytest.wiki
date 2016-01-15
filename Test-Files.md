@@ -4,8 +4,9 @@
 Master File (cfg file)
 - The master file contains all test files to execute in a test run (typically test-master.cfg) 
 - One file per line
+- Lines with files can have comments (#) after the filename
 - Lines starting with '#' are not executed
-- Lines can be commented using '#' after the file name
+- A line with nothing but "#EOF" will terminate the file at that point
 
 Test Files (JSON files)
 - A JSON test file contains one or more tests (see test-001.json)
