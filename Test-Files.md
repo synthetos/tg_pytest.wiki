@@ -6,7 +6,7 @@ Master File (cfg file)
 - One file per line
 - Lines with files can have comments (#) after the filename
 - Lines starting with '#' are not executed
-- A comment line containing "EOF" will terminate the file at that point
+- A line containing "EOF" will terminate the file at that point
 
 Test Files (JSON files)
 - A JSON test file contains one or more tests (see test-001.json)
