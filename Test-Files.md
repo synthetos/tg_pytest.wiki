@@ -9,7 +9,7 @@ Master File (cfg file)
 
 Test Files (JSON files)
 - A JSON test file contains one or more tests (see test-001.json)
-- Each test is defined by an independent JSON Test object, as described below
+- Each test is defined by an independent JSON test object, as described below
 - Multiple tests in a file must be separated by at least one '#' comment line
 - Comments are Python style. Currently only # is supported, not """
 - Open curlies are not allowed in comments '{'
@@ -27,9 +27,9 @@ Running a Test
 The "t" object controls the execution of the test. If it is omitted the test will not be run. All other data in the JSON object will be ignored. Recognized tags are:
 - "label" is displayed when the test is run. If omitted there will be no label
 - "send" is an array of one or more strings to send for the test. If omitted the test label might display, but the test is skipped
-- "delay" is an optional delay in seconds between send lines. Values < 1 are OK
+- "delay" (future) is an optional delay in seconds between send lines. Values < 1 are OK
 - "fail" (future) can be "hard" or "soft" (default if omitted). Hard will abort the test run
-- "verbosity" affects the analyzers. It can be one of:
+- "verbosity" (future) affects the analyzers. It can be one of:
   - 0=silent
   - 1=terse - failures only
   - 2=normal - success and failures
@@ -40,21 +40,25 @@ The "r" object contains the elements to check in all 'r' responses:
 - If "r" is present, test all keys for exact match, e.g. xvm:12000
 - Use "status" to match the status in the footer
 - Use "count" to match the count in the footer
+- Example:
 <pre>
     "r":{"status":0}
 </pre>
 
 ### "sr" object
-The "sr" object contains the elements to check in the last status report:
-- If "sr" is present, test all keys for exact match, example
+The "sr" object contains the elements to check in the status reports. A synthetic status report is constructed 
+that collects the latest value for each key reported (i.el. synthesizing an unfiltered status report). THe "response" string provided is from the last status report. Actions are:
+- If "sr" is present, test all keys for exact match
+- Example:
 <pre>
     "sr":{"stat":3}
 </pre>
 
 ### 'er' object
 The "er" object contains the elements to check in any exception reports
-- If "er" is present, test all keys for exact match
-- Exception reports will always be displayed unless they are explicitly disabled using display:false
+- Exception reports are always displayed unless explicitly disabled using "display"
+- If "er" is present, test all keys for exact match (future)
+- Use "display" to turn off exception reports. reports will always be displayed unless they are explicitly disabled using display:false
 <pre>
     er:{"display":false}
 </pre>
